@@ -1,0 +1,18 @@
+{
+  "name": "skerry",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "node tools/serve.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@fontsource-variable/ysabeau-office": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  },
+  "dependencies": {
+    "ts-fsrs": "^6.0.1"
+  }
+}
