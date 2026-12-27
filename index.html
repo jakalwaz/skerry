@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Flashcards that build an island. Each card you study becomes ground, and each topic gets a light that reaches further the longer you remember.">
+<meta name="theme-color" content="#17525f">
+<title>Skerry</title>
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/ysabeau-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="scene">
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <div id="labels" role="group" aria-label="Topics on the island"></div>
+  <div id="chart" hidden></div>
+</main>
+<header id="top">
+  <h1>Skerry</h1>
+  <div id="views" role="group" aria-label="View"><button type="button" id="view-island" aria-pressed="true">Island</button><button type="button" id="view-chart" aria-pressed="false">Chart</button></div>
+  <nav aria-label="Main"><button type="button" data-panel="add">Add cards</button><button type="button" data-panel="log">Logbook</button><button type="button" data-panel="settings">Settings</button></nav>
+</header>
+<aside id="legend" aria-label="Topics by land" hidden></aside>
+<section id="welcome" hidden>
+  <h2>Every card you learn is ground under your feet.</h2>
+  <p>Study a few flashcards a day and an island rises out of the sea. Each topic gets a light, and the longer you remember it, the further it shines. Miss a day and nothing sinks.</p>
+  <div class="row"><button type="button" class="main" id="begin">Start my island</button></div>
+</section>
+<div id="days" hidden><label for="day"><b>Example island</b> <span id="day-says"></span></label><input type="range" id="day" min="1" max="120" value="120"><button type="button" id="leave-example" hidden>Back to my island</button></div>
+<div id="dock" hidden><button type="button" class="main" id="go"></button><p id="says"></p></div>
+<div id="zoom" role="group" aria-label="Zoom"><button type="button" id="closer" aria-label="Zoom in">+</button><button type="button" id="wider" aria-label="Zoom out">−</button><button type="button" id="whole">Whole island</button></div>
+<p id="hint" hidden></p>
+<section id="study" aria-label="Study" hidden></section>
+<aside id="panel" tabindex="-1" hidden></aside>
+<div id="landfall" role="status" hidden></div>
+<div id="toast" role="status" hidden></div>
+<dialog id="dialog"></dialog>
+<noscript><p class="stop">Skerry needs JavaScript to run. Nothing you type leaves this browser.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
